@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Farewind — Travel more, worry less</title>
+<meta name="description" content="Farewind plans flights, stays and everything in between. Tell us where and when, and travel with one itinerary and one person to call." />
+<link rel="preload" as="image" href="/img/hero-poster.webp" />
+</head>
+<body data-page="home">
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro__stage">
+    <svg class="intro__route" viewBox="0 0 600 220" fill="none">
+      <path data-route d="M30 190 C 160 20, 440 20, 570 190" stroke="rgba(255,255,255,.45)" stroke-width="1.500" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <circle cx="30" cy="190" r="5" fill="#fff"/><circle data-route-end cx="570" cy="190" r="5" fill="#fff"/>
+      <g data-route-plane><svg x="-17" y="-17" width="34" height="34" viewBox="0 0 64 64" style="color:#fff;overflow:visible"><g transform="rotate(45 32 32)"><use href="#i-plane"/></g></svg></g>
+    </svg>
+    <p class="intro__word"><span>F</span><span>a</span><span>r</span><span>e</span><span>w</span><span>i</span><span>n</span><span>d</span></p>
+    <p class="intro__count"><span data-intro-count>0</span>%</p>
+  </div>
+  <div class="intro__window" data-intro-window></div>
+</div>
+<!--@header-->
+<main id="main">
+  <section class="hero" data-hero>
+    <div class="hero__media" data-hero-media>
+      <video autoplay muted loop playsinline preload="auto" poster="/img/hero-poster.webp" data-hero-video>
+        <source src="/video/hero.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="wrap hero__in">
+      <p class="hero__kicker" data-hero-item>Trips planned by people who have been there</p>
+      <h1 class="display" data-hero-title>Travel more, worry less</h1>
+      <p class="hero__lede" data-hero-item>We plan the flights, the stays and the days in between. You pack a bag.</p>
+      <div class="hero__actions" data-hero-item>
+        <a class="btn" href="/contact.html" data-magnet>Plan your trip <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+        <a class="link" href="/destinations.html">See all destinations</a>
+      </div>
+    </div>
+    <form class="search" action="/destinations.html" method="get" data-search data-hero-search>
+      <label class="search__field">
+        <svg width="24" height="24"><use href="#i-pin"/></svg>
+        <span><b>Destination</b><input name="q" list="places" placeholder="Where to?" autocomplete="off" /></span>
+        <datalist id="places"></datalist>
+      </label>
+      <label class="search__field">
+        <svg width="24" height="24"><use href="#i-cal"/></svg>
+        <span><b>Leaving</b><input name="date" type="date" /></span>
+      </label>
+      <div class="search__field">
+        <svg width="24" height="24"><use href="#i-people"/></svg>
+        <span><b>Travelers</b>
+          <span class="stepper" data-stepper>
+            <button type="button" aria-label="Fewer travelers" data-step="-1"><svg width="14" height="14"><use href="#i-minus"/></svg></button>
+            <output aria-live="polite">2 adults</output>
+            <button type="button" aria-label="More travelers" data-step="1"><svg width="14" height="14"><use href="#i-plus"/></svg></button>
+            <input type="hidden" name="guests" value="2" />
+          </span>
+        </span>
+      </div>
+      <button class="btn search__go" type="submit">Search trips <svg width="18" height="18"><use href="#i-arrow"/></svg></button>
+    </form>
+  </section>
+
+  <section class="perks wrap" aria-label="Why book with Farewind">
+    <div class="perk" data-reveal><svg width="34" height="34"><use href="#i-tag"/></svg><h3>Price match</h3><p>Found it cheaper within 48 hours? We refund the gap.</p></div>
+    <div class="perk" data-reveal><svg width="34" height="34"><use href="#i-shield"/></svg><h3>Protected payments</h3><p>Your money is held until the booking is confirmed.</p></div>
+    <div class="perk" data-reveal><svg width="34" height="34"><use href="#i-headset"/></svg><h3>A planner on call</h3><p>One number, any hour, answered by a person.</p></div>
+    <div class="perk" data-reveal><svg width="34" height="34"><use href="#i-compass"/></svg><h3>First-hand routes</h3><p>Every stay on our list has been slept in by our team.</p></div>
+  </section>
+
+  <section class="popular" data-popular>
+    <div class="wrap popular__grid">
+      <div class="popular__copy">
+        <h2 class="h1" data-split>Popular destinations</h2>
+        <p data-reveal>The places our travelers ask for most, with routes we have walked ourselves.</p>
+        <div class="popular__actions" data-reveal>
+          <a class="btn" href="/destinations.html" data-magnet>View all destinations <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+          <div class="rail-nav">
+            <button type="button" aria-label="Previous destinations" data-rail-prev><svg width="18" height="18" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+            <button type="button" aria-label="Next destinations" data-rail-next><svg width="18" height="18"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="rail" data-rail tabindex="0" aria-label="Popular destinations"></div>
+    </div>
+  </section>
+
+  <section class="steps wrap">
+    <h2 class="h1" data-split>Three steps to the gate</h2>
+    <ol class="steps__list">
+      <li data-reveal><span class="steps__n">1</span><h3>Tell us the outline</h3><p>A place or just a mood, a month, a budget. Five minutes on a form or a call.</p></li>
+      <li data-reveal><span class="steps__n">2</span><h3>Get a route in three days</h3><p>Flights, stays and days mapped out with prices. Change anything until it fits.</p></li>
+      <li data-reveal><span class="steps__n">3</span><h3>Travel with one itinerary</h3><p>Everything in one place on your phone, and a planner awake while you are away.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <div class="offer" data-offer>
+      <img class="offer__bg" src="/img/offer.webp" srcset="/img/offer-sm.webp 900w, /img/offer.webp 1920w" sizes="(max-width: 1300px) 100vw, 1240px" alt="" loading="lazy" data-offer-bg />
+      <div class="offer__copy">
+        <p class="offer__label" data-reveal>Winter offer, ends 31 January</p>
+        <h2 class="display" data-split>Get 30% off</h2>
+        <p class="offer__sub" data-reveal>your first trip with us, on any route of five nights or more.</p>
+        <a class="btn btn--light" href="/contact.html?offer=winter30" data-reveal data-magnet>Book with the offer <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="voices wrap" data-voices>
+    <h2 class="h2" data-split>What travelers told us after</h2>
+    <div class="voices__stage">
+      <div class="voices__list" data-voices-list aria-live="polite"></div>
+      <div class="voices__dots" data-voices-dots></div>
+    </div>
+  </section>
+
+  <section class="journal wrap">
+    <div class="section-head">
+      <div><h2 class="h1" data-split>Travel blog</h2><p data-reveal>Notes, guides and honest advice for your next trip.</p></div>
+      <a class="link" href="/blog.html" data-reveal>View all articles</a>
+    </div>
+    <div class="post-grid" data-posts="3"></div>
+  </section>
+</main>
+<!--@footer-->
+</body>
+</html>

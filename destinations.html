@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Destinations — Farewind</title>
+<meta name="description" content="Browse Farewind trips by region and style: islands, cities, mountains and coast, with prices and best months to go." />
+</head>
+<body data-page="destinations">
+<!--@header-->
+<main id="main">
+  <section class="page-hero wrap">
+    <h1 class="display" data-split>Find your next place</h1>
+    <p class="page-hero__lede" data-reveal>Twelve routes we know by heart. Filter by region, or search for a place, a country or a kind of trip.</p>
+  </section>
+  <section class="wrap finder" data-finder>
+    <div class="finder__bar">
+      <label class="finder__search"><svg width="22" height="22"><use href="#i-pin"/></svg><span class="sr">Search destinations</span><input type="search" placeholder="Search a place or a style" data-finder-q /></label>
+      <label class="finder__sort"><span>Sort by</span>
+        <select data-finder-sort><option value="popular">Most asked for</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="short">Shortest trip</option></select>
+      </label>
+    </div>
+    <div class="chips" role="group" aria-label="Filter by region" data-finder-chips></div>
+    <p class="finder__count" role="status" aria-live="polite" data-finder-count></p>
+    <div class="dest-grid" data-finder-grid></div>
+    <div class="empty" data-finder-empty hidden>
+      <h2 class="h2">No trips match that search</h2>
+      <p>Try a country or a style such as islands or mountains, or clear the filters to see every route.</p>
+      <button class="btn" type="button" data-finder-reset>Clear filters</button>
+    </div>
+  </section>
+</main>
+<!--@footer-->
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Contact — Farewind</title>
+<meta name="description" content="Tell Farewind where and when you want to go. A planner replies with a first route within three working days." />
+</head>
+<body data-page="contact">
+<!--@header-->
+<main id="main">
+  <section class="page-hero wrap">
+    <h1 class="display" data-split>Tell us about the trip</h1>
+    <p class="page-hero__lede" data-reveal>A few details are enough to start. A planner replies with a first route within three working days.</p>
+  </section>
+  <section class="wrap contact">
+    <form class="form" data-enquiry novalidate>
+      <div class="form__row">
+        <label class="field"><span>Your name</span><input name="name" autocomplete="name" required /></label>
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+      </div>
+      <div class="form__row">
+        <label class="field"><span>Where to</span><select name="trip" data-trip-select><option value="">Not sure yet</option></select></label>
+        <label class="field"><span>Leaving around</span><input name="date" type="date" /></label>
+      </div>
+      <div class="form__row">
+        <label class="field"><span>Travelers</span><select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option></select></label>
+        <label class="field"><span>Budget per person</span><select name="budget"><option>Under $1,500</option><option selected>$1,500 to $3,000</option><option>$3,000 to $5,000</option><option>Over $5,000</option></select></label>
+      </div>
+      <label class="field"><span>Anything we should know</span><textarea name="message" rows="5" placeholder="Occasion, pace, things you love or want to avoid"></textarea></label>
+      <div class="form__foot">
+        <button class="btn" type="submit" data-magnet>Send enquiry <svg width="18" height="18"><use href="#i-arrow"/></svg></button>
+        <p class="form-note" role="status" aria-live="polite" data-enquiry-note></p>
+      </div>
+    </form>
+    <div class="form-done" data-enquiry-done hidden tabindex="-1">
+      <span class="form-done__tick"><svg width="30" height="30"><use href="#i-check"/></svg></span>
+      <h2 class="h1">Enquiry sent</h2>
+      <p data-enquiry-summary></p>
+      <button class="link" type="button" data-enquiry-again>Send another enquiry</button>
+    </div>
+    <aside class="contact__side">
+      <figure data-clip><img src="/img/contact-studio.webp" alt="The Farewind studio: a wooden desk with a globe and postcards on the wall" loading="lazy" /></figure>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:hello@farewind.example">hello@farewind.example</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+10000000000">+1 000 000 0000</a></dd></div>
+        <div><dt>Studio</dt><dd>12 Harbour Lane, Suite 4</dd></div>
+        <div><dt>Hours</dt><dd>Monday to Saturday, 9am to 7pm</dd></div>
+      </dl>
+    </aside>
+  </section>
+  <section class="wrap faq" id="faq">
+    <h2 class="h1" data-split>Questions we hear most</h2>
+    <div class="faq__list" data-faq></div>
+  </section>
+</main>
+<!--@footer-->
+</body>
+</html>
