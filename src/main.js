@@ -25,6 +25,7 @@ const destCard = (d) => `
   <a class="dest" href="/destination.html?d=${d.id}" data-id="${d.id}" data-flip-id="${d.id}">
     <img src="/img/${d.img}.webp" alt="${esc(d.name)}, ${esc(d.country)}" loading="lazy" draggable="false" />
     <span class="dest__tag">${esc(d.style)}</span>
+    <span class="dest__go" aria-hidden="true"><svg width="18" height="18"><use href="#i-arrow"/></svg></span>
     <span class="dest__body">
       <span class="dest__name"><svg width="20" height="20"><use href="#i-pin"/></svg>${esc(d.name)}</span>
       <span class="dest__meta"><span>${esc(d.country)}</span><span>from ${money(d.price)}</span></span>
@@ -45,6 +46,14 @@ function render() {
   $$('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
   const active = document.body.dataset.navActive || page;
   $$(`[data-nav="${active}"]`).forEach((a) => { a.classList.add('is-active'); a.setAttribute('aria-current', 'page'); });
+
+  const pick = $('[data-hero-card]');
+  if (pick) {
+    const d = destinations[0];
+    pick.href = `/destination.html?d=${d.id}`;
+    pick.hidden = false;
+    pick.innerHTML = `<img src="/img/${d.img}.webp" alt="" /><span><small>Most booked this month</small><b>${esc(d.name)}, ${d.nights} nights</b><small>from ${money(d.price)} per person</small></span>`;
+  }
 
   const rail = $('[data-rail]');
   if (rail) rail.innerHTML = destinations.slice(0, 8).map(destCard).join('');
@@ -75,7 +84,7 @@ function render() {
   const voices = $('[data-voices-list]');
   if (voices) {
     voices.innerHTML = quotes.map((q, i) => `
-      <figure class="voice${i ? '' : ' is-on'}"><blockquote>“${esc(q.text)}”</blockquote>
+      <figure class="voice${i ? '' : ' is-on'}"><blockquote>${esc(q.text)}</blockquote>
       <footer><b>${esc(q.who)}</b> · ${esc(q.trip)}</footer></figure>`).join('');
     $('[data-voices-dots]').innerHTML = quotes.map((_, i) => `<button type="button" aria-label="Show review ${i + 1}"><i></i></button>`).join('');
   }
@@ -102,7 +111,17 @@ function render() {
 
   if (page === 'destination') renderDestination();
   if (page === 'article') renderArticle();
+
+  $$('.steps__list li').forEach((li) => li.insertAdjacentHTML('afterbegin', '<i class="steps__line"></i>'));
+
 }
+
+// Fade pictures in as they finish loading instead of popping. Load events do not bubble, so listen in the
+// capture phase; that also covers pictures added later by the finder and the detail pages.
+const shown = (e) => e.target.tagName === 'IMG' && e.target.classList.add('is-loaded');
+document.addEventListener('load', shown, true);
+document.addEventListener('error', shown, true);
+const markLoaded = () => $$('img').forEach((img) => img.complete && img.classList.add('is-loaded'));
 
 function renderDestination() {
   const root = $('[data-destination]');
@@ -152,7 +171,7 @@ function renderDestination() {
     </section>
     <section class="popular">
       <div class="wrap"><div class="section-head"><div><h2 class="h1" data-split>More like ${esc(d.name)}</h2></div><a class="link" href="/destinations.html" data-reveal>View all destinations</a></div>
-      <div class="rail" data-rail tabindex="0" aria-label="Similar destinations" style="margin-left:0">${others.map(destCard).join('')}</div></div>
+      <div class="rail" data-rail tabindex="0" aria-label="Similar destinations">${others.map(destCard).join('')}</div></div>
     </section>`;
 }
 
@@ -184,7 +203,7 @@ function renderArticle() {
 let lenis;
 function initScroll() {
   if (reduce) return;
-  lenis = new Lenis({ lerp: 0.1, anchors: true });
+  lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, anchors: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -245,6 +264,21 @@ function initTransitions() {
     gsap.to(curtain, { yPercent: 0, duration: 0.6, ease: 'power4.inOut', onComplete: () => (location.href = url.href) });
   });
   addEventListener('pageshow', (e) => { if (e.persisted) gsap.set(curtain, { display: 'none' }); });
+
+  // Fetch the next page as soon as a link is hovered or touched, so the transition lands on a ready page.
+  const warmed = new Set();
+  const warm = (e) => {
+    const a = e.target.closest?.('a[href]');
+    if (!a) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.pathname === location.pathname || warmed.has(url.href)) return;
+    warmed.add(url.href);
+    const l = document.createElement('link');
+    l.rel = 'prefetch'; l.href = url.href;
+    document.head.appendChild(l);
+  };
+  document.addEventListener('pointerover', warm, { passive: true });
+  document.addEventListener('touchstart', warm, { passive: true });
 }
 
 function liftCurtain() {
@@ -330,6 +364,10 @@ function initReveals(heroDelay) {
     if (!cards.length) return;
     gsap.fromTo(cards, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: grid, start: 'top 88%', once: true }, delay: grid.matches('.dest-grid') ? heroDelay + 0.2 : 0 });
   });
+
+  if ($('.steps__list')) {
+    gsap.fromTo('.steps__line', { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: 'power3.inOut', stagger: 0.15, scrollTrigger: { trigger: '.steps__list', start: 'top 88%', once: true } });
+  }
 
   $$('[data-count]').forEach((el) => {
     const end = +el.dataset.count, o = { v: 0 };
@@ -437,15 +475,30 @@ function initRails() {
     sync();
 
     if (!fine) return;
-    let down = false, startX = 0, startLeft = 0, moved = 0;
-    rail.addEventListener('pointerdown', (e) => { if (e.button) return; down = true; moved = 0; startX = e.clientX; startLeft = rail.scrollLeft; });
+    let down = false, startX = 0, startLeft = 0, moved = 0, vx = 0, lastX = 0, lastT = 0;
+    rail.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      gsap.killTweensOf(rail);
+      down = true; moved = 0; vx = 0; startX = lastX = e.clientX; lastT = performance.now(); startLeft = rail.scrollLeft;
+    });
     addEventListener('pointermove', (e) => {
       if (!down) return;
+      const now = performance.now();
+      vx = 0.7 * vx + 0.3 * ((e.clientX - lastX) / Math.max(1, now - lastT));
+      lastX = e.clientX; lastT = now;
       moved = e.clientX - startX;
       if (Math.abs(moved) > 6) rail.classList.add('is-dragging');
       rail.scrollLeft = startLeft - moved;
     });
-    addEventListener('pointerup', () => { if (!down) return; down = false; setTimeout(() => rail.classList.remove('is-dragging'), 0); });
+    addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      if (!rail.classList.contains('is-dragging')) return;
+      // Glide on with the release speed, then settle on the nearest card.
+      const s = step(), max = rail.scrollWidth - rail.clientWidth;
+      const target = Math.min(max, Math.max(0, Math.round((rail.scrollLeft - vx * 380) / s) * s));
+      gsap.to(rail, { scrollLeft: target, duration: reduce ? 0 : 0.9, ease: 'power3.out', onComplete: () => rail.classList.remove('is-dragging') });
+    });
     rail.addEventListener('click', (e) => { if (Math.abs(moved) > 6) e.preventDefault(); }, true);
   });
 }
@@ -590,6 +643,7 @@ async function boot() {
   initBlog();
   initForms();
   if (page === 'home') initHome();
+  markLoaded();
 
   // Wait for fonts so line splitting measures the real typeface (cap the wait so a slow font never blocks the page).
   await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
@@ -607,5 +661,5 @@ boot().catch((err) => {
   $$('.curtain, .intro').forEach((el) => el.remove());
   document.documentElement.classList.remove('has-intro', 'is-loading');
   document.documentElement.classList.add('split-ready');
-  $$('[data-reveal]').forEach((el) => (el.style.cssText += 'opacity:1;visibility:visible'));
+  $$('[data-reveal], img').forEach((el) => (el.style.cssText += 'opacity:1;visibility:visible'));
 });
