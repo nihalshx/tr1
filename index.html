@@ -97,12 +97,20 @@
 
   <section class="wrap">
     <div class="offer" data-offer>
-      <img class="offer__bg" src="/img/offer.webp" srcset="/img/offer-sm.webp 900w, /img/offer.webp 1920w" sizes="(max-width: 1300px) 100vw, 1240px" alt="" loading="lazy" data-offer-bg />
+      <div class="offer__media"><img class="offer__bg" src="/img/offer.webp" srcset="/img/offer-sm.webp 900w, /img/offer.webp 1920w" sizes="(max-width: 1300px) 100vw, 1240px" alt="A white airliner flying above the clouds at sunset" loading="lazy" data-offer-bg /></div>
       <div class="offer__copy">
-        <p class="offer__label" data-reveal>Winter offer, ends 31 January</p>
-        <h2 class="display" data-split>Get 30% off</h2>
-        <p class="offer__sub" data-reveal>On your first trip with us, for any route of five nights or more.</p>
-        <a class="btn btn--light" href="/contact.html?offer=winter30" data-reveal data-magnet>Book with the offer <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+        <p class="offer__label" data-offer-item>Winter offer</p>
+        <h2 class="offer__title" data-offer-item>
+          <span class="offer__num"><span data-offer-num>30</span><sup>%</sup></span>
+          <span class="offer__off">off your <br />first trip</span>
+        </h2>
+        <p class="offer__sub" data-offer-item>Any route of five nights or more, booked by 31 January.</p>
+        <div class="offer__row" data-offer-item>
+          <a class="btn btn--light" href="/contact.html?offer=winter30" data-magnet>Book with the offer <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+          <div class="offer__clock" data-countdown="2027-01-31T23:59:59" role="timer" aria-label="Time left on the winter offer" hidden>
+            <span><b data-cd="d">00</b>days</span><span><b data-cd="h">00</b>hours</span><span><b data-cd="m">00</b>min</span><span><b data-cd="s">00</b>sec</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>

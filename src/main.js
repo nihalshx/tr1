@@ -425,9 +425,38 @@ function initHome() {
 
   // Offer: background drifts and the banner opens as it scrolls in
   const offer = $('[data-offer]');
-  if (offer && !reduce) {
-    gsap.fromTo('[data-offer-bg]', { xPercent: 6, scale: 1.12 }, { xPercent: -3, scale: 1, ease: 'none', scrollTrigger: { trigger: offer, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
-    gsap.fromTo(offer, { clipPath: 'inset(8% 3% 8% 3% round 34px)' }, { clipPath: 'inset(0% 0% 0% 0% round 34px)', ease: 'none', scrollTrigger: { trigger: offer, start: 'top 95%', end: 'top 45%', scrub: 0.6 } });
+  if (offer) {
+    // Countdown to the end of the offer; the clock stays hidden once the date has passed.
+    const clock = $('[data-countdown]', offer);
+    const end = new Date(clock.dataset.countdown).getTime();
+    const cells = Object.fromEntries($$('[data-cd]', clock).map((el) => [el.dataset.cd, el]));
+    const pad = (n) => String(n).padStart(2, '0');
+    const tick = () => {
+      const left = Math.floor((end - Date.now()) / 1000);
+      if (left <= 0) { clock.hidden = true; return false; }
+      clock.hidden = false;
+      const vals = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 };
+      for (const k in vals) {
+        const txt = pad(vals[k]);
+        if (cells[k].textContent !== txt) {
+          cells[k].textContent = txt;
+          if (!reduce && k !== 's') gsap.fromTo(cells[k], { y: -8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: 'power2.out' });
+        }
+      }
+      return true;
+    };
+    if (tick()) { const id = setInterval(() => tick() || clearInterval(id), 1000); }
+
+    if (!reduce) {
+      // The sky drifts as the banner scrolls past, and the banner opens up as it arrives.
+      gsap.fromTo('[data-offer-bg]', { xPercent: 3.5, scale: 1.1 }, { xPercent: -3.5, scale: 1, ease: 'none', scrollTrigger: { trigger: offer, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+      gsap.fromTo(offer, { clipPath: 'inset(8% 3% 8% 3% round 34px)' }, { clipPath: 'inset(0% 0% 0% 0% round 34px)', ease: 'none', scrollTrigger: { trigger: offer, start: 'top 95%', end: 'top 45%', scrub: 0.6 } });
+      // Copy rises in and the number counts up from zero.
+      const num = $('[data-offer-num]', offer), o = { v: 0 };
+      gsap.timeline({ scrollTrigger: { trigger: offer, start: 'top 72%', once: true } })
+        .from('[data-offer-item]', { autoAlpha: 0, y: 36, duration: 0.9, ease: 'power3.out', stagger: 0.1 })
+        .to(o, { v: 30, duration: 1.4, ease: 'power2.out', onUpdate: () => (num.textContent = Math.round(o.v)) }, 0.1);
+    }
   }
 
   // Reviews
